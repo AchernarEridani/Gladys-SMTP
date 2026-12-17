@@ -1,0 +1,179 @@
+{
+  "manifest_version": 1,
+  "type": "communication",
+  "name": "Email (SMTP)",
+  "description": {
+    "en": "Send emails from Gladys through your SMTP server.",
+    "fr": "Envoyez des emails depuis Gladys via votre serveur SMTP."
+  },
+  "version": "1.0.0",
+  "docker_image": "ghcr.io/achernareridani/gladys-smtp:1.0.0",
+  "gladys_version": ">=5.1.0",
+  "categories": ["notifications"],
+  "messaging": {
+    "receive": false
+  },
+  "contact_schema": [
+    {
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "Your email address",
+        "fr": "Votre adresse email"
+      },
+      "required": true
+    }
+  ],
+  "config_schema": [
+    {
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "SMTP server",
+        "fr": "Serveur SMTP"
+      },
+      "required": true,
+      "placeholder": {
+        "en": "smtp.example.com",
+        "fr": "smtp.exemple.fr"
+      }
+    },
+    {
+      "key": "port",
+      "type": "number",
+      "label": {
+        "en": "Port",
+        "fr": "Port"
+      },
+      "default": 587,
+      "min": 1,
+      "max": 65535,
+      "required": true
+    },
+    {
+      "key": "security",
+      "type": "select",
+      "label": {
+        "en": "Encryption",
+        "fr": "Chiffrement"
+      },
+      "default": "starttls",
+      "options": [
+        {
+          "value": "starttls",
+          "label": {
+            "en": "STARTTLS (port 587)",
+            "fr": "STARTTLS (port 587)"
+          }
+        },
+        {
+          "value": "tls",
+          "label": {
+            "en": "SSL/TLS (port 465)",
+            "fr": "SSL/TLS (port 465)"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "en": "None (local network only)",
+            "fr": "Aucun (réseau local uniquement)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "username",
+      "type": "string",
+      "label": {
+        "en": "Username",
+        "fr": "Identifiant"
+      }
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe"
+      }
+    },
+    {
+      "key": "from",
+      "type": "string",
+      "label": {
+        "en": "Sender address",
+        "fr": "Adresse d’expéditeur"
+      }
+    },
+    {
+      "key": "subject",
+      "type": "string",
+      "label": {
+        "en": "Default subject",
+        "fr": "Objet par défaut"
+      },
+      "default": "Gladys Assistant"
+    }
+  ],
+  "actions": [
+    {
+      "key": "test_email",
+      "label": {
+        "en": "Send a test email",
+        "fr": "Envoyer un email de test"
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "to",
+          "type": "string",
+          "label": {
+            "en": "Recipient",
+            "fr": "Destinataire"
+          },
+          "required": true
+        }
+      ]
+    }
+  ],
+  "scene_actions": [
+    {
+      "key": "send_email",
+      "label": {
+        "en": "Send an email",
+        "fr": "Envoyer un email"
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "to",
+          "type": "string",
+          "label": {
+            "en": "Recipient",
+            "fr": "Destinataire"
+          },
+          "required": true
+        },
+        {
+          "key": "subject",
+          "type": "string",
+          "label": {
+            "en": "Subject",
+            "fr": "Objet"
+          },
+          "required": true
+        },
+        {
+          "key": "body",
+          "type": "string",
+          "label": {
+            "en": "Message",
+            "fr": "Message"
+          },
+          "required": true
+        }
+      ]
+    }
+  ]
+}
