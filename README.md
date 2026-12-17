@@ -1,4 +1,4 @@
-# Gladys SMTP
+# Gladys SMTP CLY (fork de test)
 
 External integration for [Gladys Assistant](https://gladysassistant.com) that sends emails over SMTP.
 User documentation: [français](docs/fr.md) · [English](docs/en.md).
