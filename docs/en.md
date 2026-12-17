@@ -1,19 +1,20 @@
-# Email (SMTP)
+# SMTP
 
 Send emails from Gladys Assistant through any SMTP server.
 
 ## Setup
 
-1. Fill in the server, port, encryption, username and password.
-2. For Gmail: `smtp.gmail.com`, port 587, STARTTLS, with an **app password** (2-step verification must be enabled).
+1. Fill in the server, encryption, port, username and password.
+2. Gmail: `smtp.gmail.com`, STARTTLS, port 587, with an **app password** (requires 2-step verification).
 3. Click "Send a test email".
-4. Each user enters their address in "My account".
+4. Each user enters their email address in the integration's user settings.
 
-## Usage in scenes
+## Usage
 
-- "Send a message" emails the selected user.
-- "Send an email" lets you choose the recipient, subject and text.
+- Gladys messages addressed to a user are emailed to them, with their image.
+- The "Send an email" scene action sends a chosen subject and message. Separate several recipients with commas.
 
 ## Troubleshooting
 
-Check the port and encryption, then read the integration logs.
+Check that the port matches the encryption (587: STARTTLS, 465: SSL/TLS), then read the integration logs.
+A very slow server may make Gladys report a failure although the email is delivered.

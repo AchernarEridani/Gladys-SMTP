@@ -1,19 +1,19 @@
-# Email (SMTP)
+# Gladys SMTP
 
-Envoyez des emails depuis Gladys Assistant avec n’importe quel serveur SMTP.
+External integration for [Gladys Assistant](https://gladysassistant.com) that sends emails over SMTP.
+User documentation: [français](docs/fr.md) · [English](docs/en.md).
 
-## Configuration
+## Development
 
-1. Renseignez le serveur, le port, le chiffrement, l’identifiant et le mot de passe.
-2. Pour Gmail : `smtp.gmail.com`, port 587, STARTTLS, avec un **mot de passe d’application** (la validation en deux étapes doit être activée).
-3. Cliquez sur « Envoyer un email de test ».
-4. Chaque utilisateur saisit son adresse dans « Mon compte ».
+```bash
+npm install
+npm run format:check && npm run lint && npm test
+```
 
-## Utilisation dans les scènes
+## Publishing
 
-- L’action « Envoyer un message » envoie un email à l’utilisateur choisi.
-- L’action « Envoyer un email » permet de choisir le destinataire, l’objet et le texte.
+1. First release: `git tag v1.0.0 && git push origin v1.0.0`.
+2. Make the `ghcr.io/achernareridani/gladys-smtp` package public.
+3. Add the `gladys-assistant-integration` topic to the repository.
 
-## Dépannage
-
-Vérifiez le port et le chiffrement, puis consultez les logs de l’intégration.
+Later releases: Actions → Release → Run workflow.

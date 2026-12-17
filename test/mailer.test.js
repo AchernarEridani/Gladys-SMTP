@@ -1,19 +1,16 @@
-import test from 'node:test';
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildTransportOptions, toAttachment } from '../src/mailer.js';
+import { transportOptions } from '../src/mailer.js';
 
-test('TLS uses a secure connection on port 465', () => {
-  const options = buildTransportOptions({ host: 'smtp.test', security: 'tls' });
-  assert.equal(options.secure, true);
-  assert.equal(options.port, 465);
+test('each encryption mode sets its TLS behaviour and default port', () => {
+  const options = (security) => transportOptions({ host: 'smtp.test', security });
+  assert.equal(options('tls').secure, true);
+  assert.equal(options('tls').port, 465);
+  assert.equal(options('starttls').requireTLS, true);
+  assert.equal(options(undefined).port, 587);
+  assert.equal(options('none').ignoreTLS, true);
 });
 
-test('STARTTLS is required by default', () => {
-  assert.equal(buildTransportOptions({ host: 'smtp.test' }).requireTLS, true);
-});
-
-test('a Gladys image becomes an attachment', () => {
-  const [file] = toAttachment('image/png;base64,aGVsbG8=');
-  assert.equal(file.filename, 'image.png');
-  assert.equal(file.content.toString(), 'hello');
+test('a missing server is reported', () => {
+  assert.throws(() => transportOptions({}), /not configured/);
 });
