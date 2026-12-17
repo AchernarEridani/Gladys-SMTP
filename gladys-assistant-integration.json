@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "type": "communication",
-  "name": "SMTP",
+  "name": "Gladys SMTP CLY",
   "description": {
     "en": "Send emails from Gladys through your SMTP server.",
     "fr": "Envoyez des emails depuis Gladys via votre serveur SMTP."
